@@ -8,8 +8,6 @@ All buttons work, simulated radar data is generated in real-time
 
 import tkinter as tk
 from tkinter import ttk, messagebox
-import threading
-import queue
 import time
 import numpy as np
 import matplotlib.pyplot as plt
@@ -17,10 +15,9 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 import logging
 from dataclasses import dataclass
-from typing import List, Dict, Optional
+from typing import List, Dict
 import random
 import json
-import os
 from datetime import datetime
 
 # Configure logging
@@ -624,7 +621,9 @@ class RadarDemoGUI:
         self.update_rate.grid(row=0, column=1, padx=10, pady=5)
         self.update_rate_value = ttk.Label(frame, text="20")
         self.update_rate_value.grid(row=0, column=2, sticky='w')
-        self.update_rate.configure(command=lambda v: self.update_rate_value.config(text=f"{float(v):.0f}"))
+        self.update_rate.configure(
+            command=lambda v: self.update_rate_value.config(text=f"{float(v):.0f}")
+        )
         
         # Color map
         ttk.Label(frame, text="Color Map:").grid(row=1, column=0, sticky='w', pady=5)
@@ -661,7 +660,9 @@ class RadarDemoGUI:
         self.noise_floor.grid(row=0, column=1, padx=10, pady=5)
         self.noise_value = ttk.Label(frame, text="10")
         self.noise_value.grid(row=0, column=2, sticky='w')
-        self.noise_floor.configure(command=lambda v: self.noise_value.config(text=f"{float(v):.1f}"))
+        self.noise_floor.configure(
+            command=lambda v: self.noise_value.config(text=f"{float(v):.1f}")
+        )
         
         # Clutter level
         ttk.Label(frame, text="Clutter Level:").grid(row=1, column=0, sticky='w', pady=5)
@@ -671,7 +672,9 @@ class RadarDemoGUI:
         self.clutter_level.grid(row=1, column=1, padx=10, pady=5)
         self.clutter_value = ttk.Label(frame, text="5")
         self.clutter_value.grid(row=1, column=2, sticky='w')
-        self.clutter_level.configure(command=lambda v: self.clutter_value.config(text=f"{float(v):.1f}"))
+        self.clutter_level.configure(
+            command=lambda v: self.clutter_value.config(text=f"{float(v):.1f}")
+        )
         
         # Number of targets
         ttk.Label(frame, text="Number of Targets:").grid(row=2, column=0, sticky='w', pady=5)
@@ -681,7 +684,9 @@ class RadarDemoGUI:
         self.num_targets.grid(row=2, column=1, padx=10, pady=5)
         self.targets_value = ttk.Label(frame, text="5")
         self.targets_value.grid(row=2, column=2, sticky='w')
-        self.num_targets.configure(command=lambda v: self.targets_value.config(text=f"{float(v):.0f}"))
+        self.num_targets.configure(
+            command=lambda v: self.targets_value.config(text=f"{float(v):.0f}")
+        )
         
         # Reset button
         ttk.Button(frame, text="Reset Simulation", 
@@ -1200,7 +1205,7 @@ def main():
         root = tk.Tk()
         
         # Create application
-        app = RadarDemoGUI(root)
+        _app = RadarDemoGUI(root)  # noqa: F841 — keeps reference alive
         
         # Center window
         root.update_idletasks()

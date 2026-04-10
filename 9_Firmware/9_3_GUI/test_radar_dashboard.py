@@ -21,7 +21,7 @@ from radar_protocol import (
     HEADER_BYTE, FOOTER_BYTE, STATUS_HEADER_BYTE,
     NUM_RANGE_BINS, NUM_DOPPLER_BINS, NUM_CELLS,
     DATA_PACKET_SIZE,
-    _HARDWARE_ONLY_OPCODES, _REPLAY_ADJUSTABLE_OPCODES,
+    _HARDWARE_ONLY_OPCODES,
 )
 
 
@@ -321,7 +321,10 @@ class TestDataRecorder(unittest.TestCase):
         os.rmdir(self.tmpdir)
 
     @unittest.skipUnless(
-        (lambda: (__import__("importlib.util") and __import__("importlib").util.find_spec("h5py") is not None))(),
+        (lambda: (
+            __import__("importlib.util")
+            and __import__("importlib").util.find_spec("h5py") is not None
+        ))(),
         "h5py not installed"
     )
     def test_record_and_stop(self):
